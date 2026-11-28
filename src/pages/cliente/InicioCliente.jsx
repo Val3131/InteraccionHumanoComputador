@@ -2,7 +2,11 @@
 import { useAuth } from "../../context/AuthContext";
 import "../../styles/Dashboard.css";
 
-export default function InicioCliente({ onMiPerfil }) {
+export default function InicioCliente({
+  onMiPerfil,
+  onCatalogo,
+  onCarrito,
+}) {
   const { usuario, cerrarSesion } = useAuth();
 
   return (
@@ -21,7 +25,7 @@ export default function InicioCliente({ onMiPerfil }) {
 
           <button
             type="button"
-            onClick={cerrarSesion}
+            onClick={() => cerrarSesion()}
           >
             Cerrar sesión
           </button>
@@ -47,6 +51,14 @@ export default function InicioCliente({ onMiPerfil }) {
             <p>
               Explorá nuestra colección de productos.
             </p>
+
+            <button
+              type="button"
+              className="dashboard-abrir"
+              onClick={onCatalogo}
+            >
+              Ver catálogo
+            </button>
           </article>
 
           <article className="dashboard-tarjeta">
@@ -55,6 +67,14 @@ export default function InicioCliente({ onMiPerfil }) {
             <p>
               Revisá los productos seleccionados.
             </p>
+
+            <button
+              type="button"
+              className="dashboard-abrir"
+              onClick={onCarrito}
+            >
+              Ver carrito
+            </button>
           </article>
 
           <article className="dashboard-tarjeta">
@@ -63,10 +83,14 @@ export default function InicioCliente({ onMiPerfil }) {
             <p>
               Consultá tus compras y facturas.
             </p>
+            <p>
+              Próximamente: integración de facturación.
+            </p>
           </article>
         </div>
       </section>
     </main>
   );
 }
+
 

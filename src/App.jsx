@@ -21,18 +21,57 @@ import SessionTimeout from "./security/SessionTimeout";
 import IntentosLogin from "./security/IntentosLogin";
 import BitacoraActividades from "./security/BitacoraActividades";
 
+import CatalogoModulo from "./productos/CatalogoModulo";
+import CarritoPage from "./carrito/CarritoPage";
+import GestionProductos from "./productos/GestionProductos";
+
 function ContenidoApp() {
   const [pantalla, setPantalla] = useState("login");
-  const [vistaPrivada, setVistaPrivada] = useState("inicio");
+  const [vistaPrivada, setVistaPrivada] =
+    useState("inicio");
 
   const { usuario, iniciarDemo } = useAuth();
 
+  const irInicio = () => setVistaPrivada("inicio");
+  const irCatalogo = () => setVistaPrivada("catalogo");
+  const irCarrito = () => setVistaPrivada("carrito");
+
+  const irGestionProductos = () =>
+    setVistaPrivada("gestionProductos");
+
   if (usuario) {
     if (vistaPrivada === "perfil") {
+      return <MiPerfil onVolver={irInicio} />;
+    }
+
+    if (vistaPrivada === "catalogo") {
       return (
-        <MiPerfil
-          onVolver={() => setVistaPrivada("inicio")}
+        <CatalogoModulo
+          onVolver={irInicio}
+          onVerCarrito={irCarrito}
         />
+      );
+    }
+
+    if (
+      vistaPrivada === "carrito" &&
+      usuario.rol === "cliente"
+    ) {
+      return (
+        <CarritoPage
+          onVolver={irInicio}
+          onSeguirComprando={irCatalogo}
+        />
+      );
+    }
+
+    if (
+      vistaPrivada === "gestionProductos" &&
+      (usuario.rol === "administrador" ||
+        usuario.rol === "vendedor")
+    ) {
+      return (
+        <GestionProductos onVolver={irInicio} />
       );
     }
 
@@ -40,7 +79,7 @@ function ContenidoApp() {
       if (vistaPrivada === "usuarios") {
         return (
           <GestionUsuarios
-            onVolver={() => setVistaPrivada("inicio")}
+            onVolver={irInicio}
           />
         );
       }
@@ -48,7 +87,7 @@ function ContenidoApp() {
       if (vistaPrivada === "intentos") {
         return (
           <IntentosLogin
-            onVolver={() => setVistaPrivada("inicio")}
+            onVolver={irInicio}
           />
         );
       }
@@ -56,7 +95,7 @@ function ContenidoApp() {
       if (vistaPrivada === "bitacora") {
         return (
           <BitacoraActividades
-            onVolver={() => setVistaPrivada("inicio")}
+            onVolver={irInicio}
           />
         );
       }
@@ -66,6 +105,7 @@ function ContenidoApp() {
           onGestionUsuarios={() =>
             setVistaPrivada("usuarios")
           }
+          onGestionProductos={irGestionProductos}
           onMiPerfil={() =>
             setVistaPrivada("perfil")
           }
@@ -85,6 +125,7 @@ function ContenidoApp() {
           onMiPerfil={() =>
             setVistaPrivada("perfil")
           }
+          onGestionProductos={irGestionProductos}
         />
       );
     }
@@ -95,6 +136,8 @@ function ContenidoApp() {
           onMiPerfil={() =>
             setVistaPrivada("perfil")
           }
+          onCatalogo={irCatalogo}
+          onCarrito={irCarrito}
         />
       );
     }
@@ -150,6 +193,7 @@ export default function App() {
     </AuthProvider>
   );
 }
+
 
 
 

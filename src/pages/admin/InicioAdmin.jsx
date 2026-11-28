@@ -4,6 +4,7 @@ import "../../styles/Dashboard.css";
 
 export default function InicioAdmin({
   onGestionUsuarios,
+  onGestionProductos,
   onMiPerfil,
   onIntentosLogin,
   onBitacora,
@@ -50,7 +51,6 @@ export default function InicioAdmin({
             <span>♡</span>
             <h3>Gestión de usuarios</h3>
             <p>Administrá cuentas, roles y estados.</p>
-
             <button
               type="button"
               className="dashboard-abrir"
@@ -64,6 +64,13 @@ export default function InicioAdmin({
             <span>♡</span>
             <h3>Gestión de productos</h3>
             <p>Supervisá productos e inventario.</p>
+            <button
+              type="button"
+              className="dashboard-abrir"
+              onClick={onGestionProductos}
+            >
+              Administrar productos
+            </button>
           </article>
 
           <article className="dashboard-tarjeta">
@@ -79,7 +86,6 @@ export default function InicioAdmin({
               Revisá los intentos registrados
               durante las pruebas.
             </p>
-
             <button
               type="button"
               className="dashboard-abrir"
@@ -97,7 +103,6 @@ export default function InicioAdmin({
               cambios de perfiles y administración
               de usuarios.
             </p>
-
             <button
               type="button"
               className="dashboard-abrir"
@@ -111,6 +116,7 @@ export default function InicioAdmin({
     </main>
   );
 }
+
 
 
 
