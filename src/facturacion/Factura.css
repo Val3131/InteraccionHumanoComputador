@@ -1,0 +1,458 @@
+
+.p3-factura {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+  font-family: 'Inter', sans-serif;
+  color: #2b2b2b;
+}
+
+.p3-factura,
+.p3-factura * {
+  box-sizing: border-box;
+}
+
+.p3-factura-confirmacion {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.p3-factura-confirmacion h1,
+.p3-factura-vacia h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 600;
+  color: #8b5e5e;
+  margin: 0 0 12px;
+}
+
+.p3-factura-confirmacion p {
+  font-size: 15px;
+  color: #666;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.p3-factura-documento {
+  background: #fff;
+  border: 1px solid #eadcdc;
+  border-radius: 16px;
+  padding: 36px;
+  box-shadow: 0 4px 18px rgba(139, 94, 94, 0.07);
+}
+
+.p3-factura-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding-bottom: 26px;
+  border-bottom: 2px solid #d8a7a7;
+}
+
+.p3-factura-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: #8b5e5e;
+  margin: 0 0 12px;
+}
+
+.p3-factura-header p {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.5;
+  margin: 5px 0;
+}
+
+.p3-factura-identificacion {
+  text-align: right;
+}
+
+.p3-factura-identificacion h2 {
+  font-size: 24px;
+}
+
+.p3-factura-identificacion strong {
+  font-size: 16px;
+  color: #8b5e5e;
+}
+
+.p3-factura-estado {
+  display: inline-block;
+  background: #e5f3e8;
+  color: #2e7d32;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.p3-factura-informacion {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  padding: 28px 0;
+}
+
+.p3-factura h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-weight: 600;
+  color: #8b5e5e;
+  margin: 0 0 16px;
+}
+
+.p3-factura-cliente,
+.p3-factura-pago {
+  background: #faf7f5;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.p3-factura-informacion p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.p3-factura-informacion strong {
+  font-weight: 600;
+}
+
+.p3-factura-detalle {
+  margin-top: 8px;
+}
+
+.p3-factura-tabla-contenedor {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.p3-factura-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 500px;
+  font-size: 14px;
+}
+
+.p3-factura-tabla thead {
+  background: #f7eded;
+}
+
+.p3-factura-tabla th {
+  padding: 16px 14px;
+  text-align: left;
+  color: #704949;
+  font-weight: 600;
+  border-bottom: 1px solid #d8a7a7;
+}
+
+.p3-factura-tabla td {
+  padding: 16px 14px;
+  border-bottom: 1px solid #eee5e5;
+  vertical-align: middle;
+}
+
+.p3-factura-tabla th:nth-child(2),
+.p3-factura-tabla td:nth-child(2) {
+  text-align: center;
+}
+
+.p3-factura-tabla th:nth-child(3),
+.p3-factura-tabla th:nth-child(4),
+.p3-factura-tabla td:nth-child(3),
+.p3-factura-tabla td:nth-child(4) {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.p3-factura-tabla tbody tr:hover {
+  background: #faf7f5;
+}
+
+.p3-factura-totales {
+  max-width: 340px;
+  margin: 30px 0 30px auto;
+}
+
+.p3-factura-total-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 15px;
+  padding: 10px 0;
+}
+
+.p3-factura-total-final {
+  border-top: 2px solid #d8a7a7;
+  margin-top: 12px;
+  padding-top: 18px;
+  color: #8b5e5e;
+  font-size: 21px;
+}
+
+.p3-factura-footer {
+  border-top: 1px solid #eadcdc;
+  padding-top: 24px;
+  text-align: center;
+}
+
+.p3-factura-footer p {
+  font-family: 'Playfair Display', serif;
+  color: #8b5e5e;
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+
+.p3-factura-footer small {
+  color: #777;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.p3-factura-correo {
+  background: #fff;
+  border: 1px solid #eadcdc;
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 24px;
+}
+
+.p3-factura-correo p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+.p3-factura-correo .p3-factura-btn-secundario {
+  margin-top: 12px;
+}
+
+.p3-factura-mensaje {
+  background: #e5f3e8;
+  color: #2e7d32;
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.p3-factura-acciones {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.p3-factura-btn,
+.p3-factura-btn-secundario {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px 24px;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.p3-factura-btn {
+  background: #8b5e5e;
+  color: #fff;
+  border: 1px solid #8b5e5e;
+}
+
+.p3-factura-btn:hover {
+  background: #704949;
+  border-color: #704949;
+}
+
+.p3-factura-btn-secundario {
+  background: #fff;
+  color: #8b5e5e;
+  border: 1px solid #d8a7a7;
+}
+
+.p3-factura-btn-secundario:hover {
+  background: #faf7f5;
+  border-color: #8b5e5e;
+}
+
+.p3-factura button:focus-visible {
+  outline: 3px solid #8b5e5e;
+  outline-offset: 3px;
+}
+
+.p3-factura-vacia {
+  max-width: 600px;
+  margin: 40px auto;
+  background: #fff;
+  border: 1px solid #eadcdc;
+  border-radius: 16px;
+  padding: 40px;
+  text-align: center;
+}
+
+.p3-factura-vacia p {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 768px) {
+  .p3-factura {
+    padding: 24px 16px 40px;
+  }
+
+  .p3-factura-confirmacion h1,
+  .p3-factura-vacia h1 {
+    font-size: 28px;
+  }
+
+  .p3-factura-documento {
+    padding: 20px;
+  }
+
+  .p3-factura-header {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .p3-factura-identificacion {
+    text-align: left;
+  }
+
+  .p3-factura-informacion {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .p3-factura-header h2 {
+    font-size: 24px;
+  }
+
+  .p3-factura h3 {
+    font-size: 19px;
+  }
+
+  .p3-factura-total-final {
+    font-size: 18px;
+  }
+
+  .p3-factura-acciones {
+    flex-direction: column;
+  }
+
+  .p3-factura-btn,
+  .p3-factura-btn-secundario {
+    width: 100%;
+  }
+
+  .p3-factura-vacia {
+    padding: 24px;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+
+  body:has(.p3-factura-documento) {
+    background: #fff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body:has(.p3-factura-documento)
+    *:not(.p3-factura-documento)
+    :not(.p3-factura-documento *)
+    :not(:has(.p3-factura-documento)) {
+    visibility: hidden;
+  }
+
+  body:has(.p3-factura-documento)
+    :not(.p3-factura-documento)
+    :not(.p3-factura-documento *)
+    :not(:has(.p3-factura-documento)) {
+    display: none !important;
+  }
+
+  .p3-factura-page,
+  .p3-factura {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .p3-factura-documento,
+  .p3-factura-documento * {
+    visibility: visible !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .p3-factura-documento {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .p3-factura-navegacion,
+  .p3-factura-confirmacion,
+  .p3-factura-correo,
+  .p3-factura-acciones {
+    display: none !important;
+  }
+
+  .p3-factura-header {
+    flex-direction: row;
+  }
+
+  .p3-factura-identificacion {
+    text-align: right;
+  }
+
+  .p3-factura-informacion {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .p3-factura-tabla-contenedor {
+    overflow: visible;
+  }
+
+  .p3-factura-tabla {
+    min-width: 0;
+    font-size: 12px;
+  }
+
+  .p3-factura-tabla th,
+  .p3-factura-tabla td {
+    padding: 10px 8px;
+  }
+
+  .p3-factura-tabla thead {
+    display: table-header-group;
+  }
+
+  .p3-factura-tabla tr,
+  .p3-factura-header,
+  .p3-factura-informacion,
+  .p3-factura-totales,
+  .p3-factura-footer {
+    break-inside: avoid;
+  }
+}

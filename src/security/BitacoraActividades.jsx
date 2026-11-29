@@ -3,6 +3,14 @@ import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import "./BitacoraActividades.css";
 
+const TIPOS_ACTIVIDAD = {
+  sesion: "Sesión",
+  perfil: "Perfil",
+  usuarios: "Usuarios",
+  compras: "Compras",
+  soporte: "Soporte",
+};
+
 export default function BitacoraActividades({ onVolver }) {
   const { usuario, actividades } = useAuth();
 
@@ -14,8 +22,10 @@ export default function BitacoraActividades({ onVolver }) {
       <main className="bitacora-page">
         <section className="bitacora-contenido">
           <h2>Acceso no permitido</h2>
+
           <p>Esta sección es exclusiva del administrador.</p>
-          <button onClick={onVolver}>
+
+          <button type="button" onClick={onVolver}>
             Volver al panel
           </button>
         </section>
@@ -31,8 +41,10 @@ export default function BitacoraActividades({ onVolver }) {
       actividad.accion,
       actividad.detalle,
       actividad.rol,
+      actividad.tipo,
+      TIPOS_ACTIVIDAD[actividad.tipo],
     ].some((valor) =>
-      String(valor).toLowerCase().includes(texto)
+      String(valor ?? "").toLowerCase().includes(texto)
     );
 
     const coincideFiltro =
@@ -51,10 +63,19 @@ export default function BitacoraActividades({ onVolver }) {
       actividad.tipo === "usuarios"
   ).length;
 
+  const compras = actividades.filter(
+    (actividad) => actividad.tipo === "compras"
+  ).length;
+
+  const soporte = actividades.filter(
+    (actividad) => actividad.tipo === "soporte"
+  ).length;
+
   return (
     <main className="bitacora-page">
       <header className="bitacora-header">
         <h1>BellasBotique</h1>
+
         <button type="button" onClick={onVolver}>
           Volver al panel
         </button>
@@ -87,6 +108,16 @@ export default function BitacoraActividades({ onVolver }) {
             <span>Modificaciones</span>
             <strong>{modificaciones}</strong>
           </article>
+
+          <article>
+            <span>Actividades de compras</span>
+            <strong>{compras}</strong>
+          </article>
+
+          <article>
+            <span>Actividades de soporte</span>
+            <strong>{soporte}</strong>
+          </article>
         </div>
 
         <div className="bitacora-panel">
@@ -111,14 +142,25 @@ export default function BitacoraActividades({ onVolver }) {
               <option value="todos">
                 Todas las actividades
               </option>
+
               <option value="sesion">
                 Sesiones
               </option>
+
               <option value="perfil">
                 Perfiles
               </option>
+
               <option value="usuarios">
                 Gestión de usuarios
+              </option>
+
+              <option value="compras">
+                Compras
+              </option>
+
+              <option value="soporte">
+                Soporte al cliente
               </option>
             </select>
           </div>
@@ -141,7 +183,9 @@ export default function BitacoraActividades({ onVolver }) {
                     <td>
                       {new Date(
                         actividad.fecha
-                      ).toLocaleString("es-CR")}
+                      ).toLocaleString("es-CR", {
+                        timeZone: "America/Costa_Rica",
+                      })}
                     </td>
 
                     <td>{actividad.usuario}</td>
@@ -152,15 +196,14 @@ export default function BitacoraActividades({ onVolver }) {
                           "bitacora-tipo " + actividad.tipo
                         }
                       >
-                        {actividad.tipo === "sesion"
-                          ? "Sesión"
-                          : actividad.tipo === "perfil"
-                            ? "Perfil"
-                            : "Usuarios"}
+                        {TIPOS_ACTIVIDAD[actividad.tipo] ||
+                          actividad.tipo ||
+                          "Otro"}
                       </span>
                     </td>
 
                     <td>{actividad.accion}</td>
+
                     <td>{actividad.detalle}</td>
                   </tr>
                 ))}
@@ -182,8 +225,9 @@ export default function BitacoraActividades({ onVolver }) {
 
           <p className="bitacora-nota">
             Bitácora temporal de demostración.
-            Los registros se pierden al recargar la página.
-            No se almacenan contraseñas.
+            Los registros se conservan durante la sesión
+            de la pestaña, incluso al recargar la página.
+            No se almacenan contraseñas en la bitácora.
           </p>
         </div>
       </section>
