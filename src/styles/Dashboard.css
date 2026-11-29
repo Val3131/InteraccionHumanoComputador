@@ -145,3 +145,34 @@
 .dashboard-header .dashboard-perfil-boton:hover {
   background: #F3E3E3;
 }
+
+.dashboard-tarjeta button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16px;
+  padding: 12px 20px;
+  background: #8B5E5E;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.dashboard-tarjeta button:hover {
+  background: #714848;
+  transform: translateY(-2px);
+}
+
+.dashboard-tarjeta button:active {
+  transform: translateY(0);
+}
+
+.dashboard-tarjeta button:focus-visible {
+  outline: 3px solid #D8A7A7;
+  outline-offset: 3px;
+}

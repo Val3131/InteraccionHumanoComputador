@@ -1,0 +1,377 @@
+
+.p3-pago {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+  color: #2b2b2b;
+  font-family: 'Inter', sans-serif;
+}
+
+.p3-pago,
+.p3-pago * {
+  box-sizing: border-box;
+}
+
+.p3-pago-encabezado {
+  margin-bottom: 32px;
+}
+
+.p3-pago-encabezado h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 600;
+  color: #8b5e5e;
+  margin: 0 0 10px;
+}
+
+.p3-pago-encabezado p {
+  font-size: 15px;
+  color: #666;
+  margin: 0;
+}
+
+.p3-pago-contenido {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.p3-pago-metodos,
+.p3-pago-resumen,
+.p3-pago-resultado {
+  background: #fff;
+  border: 1px solid #eadcdc;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 4px 18px rgba(139, 94, 94, 0.07);
+}
+
+.p3-pago h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: #8b5e5e;
+  margin: 0 0 24px;
+}
+
+.p3-metodos-lista {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.p3-metodos-lista legend {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 14px;
+}
+
+.p3-metodo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #e3d5d5;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.p3-metodo:hover {
+  background: #faf7f5;
+  border-color: #d8a7a7;
+}
+
+.p3-metodo.seleccionado {
+  background: #f7eded;
+  border-color: #8b5e5e;
+}
+
+.p3-metodo input {
+  width: 18px;
+  height: 18px;
+  accent-color: #8b5e5e;
+  margin: 0;
+  cursor: pointer;
+}
+
+.p3-metodo span {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.p3-metodo-detalle {
+  background: #faf7f5;
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 20px;
+}
+
+.p3-metodo-detalle p {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.p3-simulacion {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.p3-simulacion label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.p3-simulacion select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d8a7a7;
+  border-radius: 8px;
+  background: #fff;
+  color: #2b2b2b;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.p3-simulacion small {
+  font-size: 12px;
+  color: #777;
+  line-height: 1.5;
+}
+
+.p3-pago-productos {
+  display: flex;
+  flex-direction: column;
+}
+
+.p3-pago-producto {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #eee5e5;
+}
+
+.p3-pago-producto strong {
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.p3-pago-producto p {
+  font-size: 13px;
+  color: #777;
+  margin: 6px 0 0;
+}
+
+.p3-pago-producto span {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.p3-pago-totales {
+  margin: 24px 0;
+}
+
+.p3-total-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 15px;
+}
+
+.p3-total-final {
+  border-top: 1px solid #d8a7a7;
+  padding-top: 20px;
+  margin-top: 20px;
+  font-size: 21px;
+  color: #8b5e5e;
+}
+
+.p3-btn-primario,
+.p3-btn-secundario {
+  display: block;
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.p3-btn-primario {
+  background: #8b5e5e;
+  color: #fff;
+  border: 1px solid #8b5e5e;
+}
+
+.p3-btn-primario:hover:not(:disabled) {
+  background: #704949;
+  border-color: #704949;
+}
+
+.p3-btn-primario:disabled {
+  background: #ccc;
+  border-color: #ccc;
+  color: #555;
+  cursor: not-allowed;
+}
+
+.p3-btn-secundario {
+  background: #fff;
+  color: #8b5e5e;
+  border: 1px solid #d8a7a7;
+  margin-top: 12px;
+}
+
+.p3-btn-secundario:hover {
+  background: #faf7f5;
+  border-color: #8b5e5e;
+}
+
+.p3-pago button:focus-visible,
+.p3-pago select:focus-visible,
+.p3-pago input:focus-visible {
+  outline: 3px solid #8b5e5e;
+  outline-offset: 3px;
+}
+
+.p3-pago-resultado {
+  max-width: 650px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.p3-pago-resultado h2 {
+  margin-top: 24px;
+}
+
+.p3-pago-resultado p {
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.p3-pago-resultado button {
+  margin-top: 24px;
+}
+
+.p3-estado {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.p3-estado.exitoso {
+  background: #e5f3e8;
+  color: #2e7d32;
+}
+
+.p3-estado.fallido {
+  background: #fce8e8;
+  color: #b32626;
+}
+
+.p3-estado.pendiente {
+  background: #fff3d6;
+  color: #946200;
+}
+
+.p3-pago-error {
+  background: #fce8e8;
+  color: #b32626;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 16px;
+}
+
+.p3-pago-mensaje {
+  background: #fff3d6;
+  color: #795600;
+  padding: 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+  .p3-pago {
+    padding: 24px 16px 40px;
+  }
+
+  .p3-pago-contenido {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .p3-pago-encabezado h1 {
+    font-size: 28px;
+  }
+
+  .p3-pago-metodos,
+  .p3-pago-resumen,
+  .p3-pago-resultado {
+    padding: 20px;
+  }
+
+  .p3-pago h2 {
+    font-size: 22px;
+  }
+
+  .p3-total-final {
+    font-size: 19px;
+  }
+}
+
+.p3-pago-factura {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 24px 0;
+  padding: 22px;
+  background: #faf7f5;
+  border: 1px solid #d8a7a7;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.p3-pago-factura h3 {
+  margin: 0;
+  color: #8b5e5e;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px;
+}
+
+.p3-pago-factura p {
+  margin: 0;
+  color: #2b2b2b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.p3-pago-factura button {
+  width: 100%;
+  margin-top: 8px;
+}
