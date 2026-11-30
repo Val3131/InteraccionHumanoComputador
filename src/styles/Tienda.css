@@ -311,4 +311,67 @@
   font-size: 1.6rem;
 }
 
+.tienda-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px 32px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #E8DADA;
+  box-shadow: 0 4px 12px rgba(139, 94, 94, 0.06);
+}
 
+.tienda-marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #8B5E5E;
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.tienda-cabecera__acciones {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tienda-cabecera button {
+  padding: 12px 22px;
+  background: #8B5E5E;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.tienda-cabecera button:hover {
+  background: #714848;
+}
+
+.tienda-cabecera button:focus-visible {
+  outline: 3px solid #D8A7A7;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .tienda-cabecera {
+    padding: 16px 20px;
+  }
+
+  .tienda-marca {
+    font-size: 22px;
+  }
+
+  .tienda-cabecera__acciones {
+    width: 100%;
+  }
+}

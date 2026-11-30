@@ -1,4 +1,3 @@
-
 import { useAuth } from "../../context/AuthContext";
 import "../../styles/Dashboard.css";
 
@@ -8,6 +7,8 @@ export default function InicioAdmin({
   onMiPerfil,
   onIntentosLogin,
   onBitacora,
+  onVentas,
+  onReportes,
 }) {
   const { usuario, cerrarSesion } = useAuth();
 
@@ -49,8 +50,13 @@ export default function InicioAdmin({
         <div className="dashboard-grid">
           <article className="dashboard-tarjeta">
             <span>♡</span>
+
             <h3>Gestión de usuarios</h3>
-            <p>Administrá cuentas, roles y estados.</p>
+
+            <p>
+              Administrá cuentas, roles y estados.
+            </p>
+
             <button
               type="button"
               className="dashboard-abrir"
@@ -62,8 +68,13 @@ export default function InicioAdmin({
 
           <article className="dashboard-tarjeta">
             <span>♡</span>
+
             <h3>Gestión de productos</h3>
-            <p>Supervisá productos e inventario.</p>
+
+            <p>
+              Supervisá productos e inventario.
+            </p>
+
             <button
               type="button"
               className="dashboard-abrir"
@@ -75,17 +86,54 @@ export default function InicioAdmin({
 
           <article className="dashboard-tarjeta">
             <span>♡</span>
-            <h3>Reportes y ventas</h3>
-            <p>Consultá los resultados de la boutique.</p>
+
+            <h3>Historial de ventas</h3>
+
+            <p>
+              Consultá las ventas realizadas,
+              los productos vendidos y los
+              métodos de pago utilizados.
+            </p>
+
+            <button
+              type="button"
+              className="dashboard-abrir"
+              onClick={onVentas}
+            >
+              Ver historial de ventas
+            </button>
           </article>
 
           <article className="dashboard-tarjeta">
             <span>♡</span>
+
+            <h3>Reportes e inventario</h3>
+
+            <p>
+              Consultá reportes diarios y mensuales,
+              estadísticas de ventas y alertas
+              de stock bajo.
+            </p>
+
+            <button
+              type="button"
+              className="dashboard-abrir"
+              onClick={onReportes}
+            >
+              Ver reportes
+            </button>
+          </article>
+
+          <article className="dashboard-tarjeta">
+            <span>♡</span>
+
             <h3>Intentos de Login</h3>
+
             <p>
               Revisá los intentos registrados
               durante las pruebas.
             </p>
+
             <button
               type="button"
               className="dashboard-abrir"
@@ -97,12 +145,15 @@ export default function InicioAdmin({
 
           <article className="dashboard-tarjeta">
             <span>♡</span>
+
             <h3>Bitácora de actividades</h3>
+
             <p>
               Consultá los eventos de sesión,
-              cambios de perfiles y administración
-              de usuarios.
+              administración de usuarios,
+              compras y actividades de soporte.
             </p>
+
             <button
               type="button"
               className="dashboard-abrir"
@@ -116,7 +167,3 @@ export default function InicioAdmin({
     </main>
   );
 }
-
-
-
-

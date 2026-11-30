@@ -46,33 +46,41 @@ export default function InicioVendedor({
         <div className="dashboard-grid">
           <article className="dashboard-tarjeta">
             <span>♡</span>
+
             <h3>Productos</h3>
+
             <p>Consultá y actualizá productos.</p>
+
             <button
               type="button"
               className="dashboard-abrir"
               onClick={onGestionProductos}
             >
-              Gestionar productos
+              Administrar productos
             </button>
           </article>
 
           <article className="dashboard-tarjeta">
             <span>♡</span>
+
             <h3>Inventario</h3>
+
             <p>Revisá las existencias disponibles.</p>
+
             <button
               type="button"
               className="dashboard-abrir"
               onClick={onGestionProductos}
             >
-              Ver inventario
+              Consultar inventario
             </button>
           </article>
 
           <article className="dashboard-tarjeta">
             <span>♡</span>
+
             <h3>Atención al cliente</h3>
+
             <p>Consultá las solicitudes recibidas.</p>
           </article>
         </div>
@@ -80,4 +88,3 @@ export default function InicioVendedor({
     </main>
   );
 }
-
