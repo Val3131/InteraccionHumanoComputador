@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 
 import {
@@ -23,8 +24,9 @@ import BitacoraActividades from "./security/BitacoraActividades";
 import CatalogoPage from "./productos/CatalogoPage.jsx";
 import ProductoDetallePage from "./productos/ProductoDatallePage.jsx";
 import TiendaCabecera from "./productos/TiendaCabecera.jsx";
-import CarritoPage from "./carrito/CarritoPage.jsx";
+import GestionProductos from "./productos/GestionProductos.jsx";
 
+import CarritoPage from "./carrito/CarritoPage.jsx";
 import PagoPage from "./pagos/PagoPage.jsx";
 
 import FacturaPage from "./facturacion/FacturaPage.jsx";
@@ -40,11 +42,10 @@ import FAQPage from "./soporte/FAQPage.jsx";
 import SugerenciasPage from "./soporte/SugerenciasPage.jsx";
 import EncuestaPage from "./soporte/EncuestaPage.jsx";
 import ChatPage from "./soporte/ChatPage.jsx";
+import AtencionVendedor from "./soporte/AtencionVendedor.jsx";
 
 import "./styles/Tienda.css";
 import "./productos/Producto.css";
-
-import GestionProductos from "./productos/GestionProductos.jsx";
 
 function MisCompras({
   usuario,
@@ -72,9 +73,7 @@ function MisCompras({
           <span className="etiqueta">
             Historial de compras
           </span>
-
           <h1>Mis compras</h1>
-
           <p>
             Consultá tus compras realizadas y
             descargá tus facturas digitales.
@@ -86,7 +85,6 @@ function MisCompras({
             <p>
               Todavía no tenés compras registradas.
             </p>
-
             <button
               type="button"
               className="btn btn-primary"
@@ -172,9 +170,7 @@ function ContenidoApp() {
   if (pantalla === "registro") {
     return (
       <Registro
-        onVolverLogin={() =>
-          setPantalla("login")
-        }
+        onVolverLogin={() => setPantalla("login")}
       />
     );
   }
@@ -182,18 +178,14 @@ function ContenidoApp() {
   if (pantalla === "recuperacion") {
     return (
       <Recuperacion
-        onVolverLogin={() =>
-          setPantalla("login")
-        }
+        onVolverLogin={() => setPantalla("login")}
       />
     );
   }
 
   return (
     <Login
-      onIrRegistro={() =>
-        setPantalla("registro")
-      }
+      onIrRegistro={() => setPantalla("registro")}
       onIrRecuperacion={() =>
         setPantalla("recuperacion")
       }
@@ -249,9 +241,7 @@ function ContenidoPrivado({ usuario }) {
   }
 
   if (vistaPrivada === "perfil") {
-    return (
-      <MiPerfil onVolver={irInicio} />
-    );
+    return <MiPerfil onVolver={irInicio} />;
   }
 
   if (
@@ -261,35 +251,32 @@ function ContenidoPrivado({ usuario }) {
     return <GestionProductos onVolver={irInicio} />;
   }
 
+  if (
+    vistaPrivada === "atencionCliente" &&
+    usuario.rol === "vendedor"
+  ) {
+    return <AtencionVendedor onVolver={irInicio} />;
+  }
+
   if (usuario.rol === "administrador") {
     if (vistaPrivada === "usuarios") {
-      return (
-        <GestionUsuarios onVolver={irInicio} />
-      );
+      return <GestionUsuarios onVolver={irInicio} />;
     }
 
     if (vistaPrivada === "intentos") {
-      return (
-        <IntentosLogin onVolver={irInicio} />
-      );
+      return <IntentosLogin onVolver={irInicio} />;
     }
 
     if (vistaPrivada === "bitacora") {
-      return (
-        <BitacoraActividades onVolver={irInicio} />
-      );
+      return <BitacoraActividades onVolver={irInicio} />;
     }
 
     if (vistaPrivada === "ventas") {
-      return (
-        <VentasPage onVolver={irInicio} />
-      );
+      return <VentasPage onVolver={irInicio} />;
     }
 
     if (vistaPrivada === "reportes") {
-      return (
-        <ReportesPage onVolver={irInicio} />
-      );
+      return <ReportesPage onVolver={irInicio} />;
     }
 
     return (
@@ -297,21 +284,15 @@ function ContenidoPrivado({ usuario }) {
         onGestionUsuarios={() =>
           setVistaPrivada("usuarios")
         }
-        onMiPerfil={() =>
-          setVistaPrivada("perfil")
-        }
+        onMiPerfil={() => setVistaPrivada("perfil")}
         onIntentosLogin={() =>
           setVistaPrivada("intentos")
         }
         onBitacora={() =>
           setVistaPrivada("bitacora")
         }
-        onVentas={() =>
-          setVistaPrivada("ventas")
-        }
-        onReportes={() =>
-          setVistaPrivada("reportes")
-        }
+        onVentas={() => setVistaPrivada("ventas")}
+        onReportes={() => setVistaPrivada("reportes")}
         onGestionProductos={() =>
           setVistaPrivada("productos")
         }
@@ -322,11 +303,12 @@ function ContenidoPrivado({ usuario }) {
   if (usuario.rol === "vendedor") {
     return (
       <InicioVendedor
-        onMiPerfil={() =>
-          setVistaPrivada("perfil")
-        }
+        onMiPerfil={() => setVistaPrivada("perfil")}
         onGestionProductos={() =>
           setVistaPrivada("productos")
+        }
+        onAtencionCliente={() =>
+          setVistaPrivada("atencionCliente")
         }
       />
     );
@@ -437,9 +419,7 @@ function ContenidoPrivado({ usuario }) {
       return (
         <SoportePage
           onVolver={irInicio}
-          onAbrirFAQ={() =>
-            setVistaPrivada("faq")
-          }
+          onAbrirFAQ={() => setVistaPrivada("faq")}
           onAbrirSugerencias={() =>
             setVistaPrivada("sugerencias")
           }
@@ -493,9 +473,7 @@ function ContenidoPrivado({ usuario }) {
 
     return (
       <InicioCliente
-        onMiPerfil={() =>
-          setVistaPrivada("perfil")
-        }
+        onMiPerfil={() => setVistaPrivada("perfil")}
         onCatalogo={irCatalogo}
         onCarrito={irCarrito}
         onMisCompras={() =>
@@ -517,3 +495,4 @@ export default function App() {
     </AuthProvider>
   );
 }
+

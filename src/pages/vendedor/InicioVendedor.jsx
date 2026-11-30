@@ -5,6 +5,7 @@ import "../../styles/Dashboard.css";
 export default function InicioVendedor({
   onMiPerfil,
   onGestionProductos,
+  onAtencionCliente,
 }) {
   const { usuario, cerrarSesion } = useAuth();
 
@@ -46,9 +47,7 @@ export default function InicioVendedor({
         <div className="dashboard-grid">
           <article className="dashboard-tarjeta">
             <span>♡</span>
-
             <h3>Productos</h3>
-
             <p>Consultá y actualizá productos.</p>
 
             <button
@@ -62,9 +61,7 @@ export default function InicioVendedor({
 
           <article className="dashboard-tarjeta">
             <span>♡</span>
-
             <h3>Inventario</h3>
-
             <p>Revisá las existencias disponibles.</p>
 
             <button
@@ -78,13 +75,23 @@ export default function InicioVendedor({
 
           <article className="dashboard-tarjeta">
             <span>♡</span>
-
             <h3>Atención al cliente</h3>
+            <p>
+              Consultá las sugerencias y evaluaciones
+              recibidas de los clientes.
+            </p>
 
-            <p>Consultá las solicitudes recibidas.</p>
+            <button
+              type="button"
+              className="dashboard-abrir"
+              onClick={onAtencionCliente}
+            >
+              Ver solicitudes
+            </button>
           </article>
         </div>
       </section>
     </main>
   );
 }
+
